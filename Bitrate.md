@@ -1,45 +1,71 @@
-Bitrate is a measure of how much data is used to represent a certain amount of audio or video per second. It's usually measured in kilobits per second (kbps) for audio and megabits per second (Mbps) for video.
+Bitrate determines how much data is used every second to encode audio or video.
 
-In simple terms, a higher bitrate means better quality because more data is being used to represent the audio or video. However, higher bitrate also means larger file sizes and more bandwidth needed for streaming. For example, a 320 kbps audio file will generally sound better than a 128 kbps file, but it will also take up more space on your device.
+Higher bitrates generally produce better quality but also create larger files.
 
-### Example:
+---
+
+## Example
+
 ```dart
-final filePath = 'path/to/my.mp4';
-final outputPath = 'path/to/';
-
-NyxConverter.convertTo(filePath, outputPath, audioBitrate: 320, videoBitrate: 5);
+await NyxConverter.convertTo(
+  inputPath,
+  outputDirectory,
+  audioBitrate: 192,
+  videoBitrate: 5,
+);
 ```
-### Bitrate Recommendations:
-#### Audio Codecs:
-- MP3:
-    - Typical range: 128 kbps to 320 kbps
-    - Best quality: 192 kbps to 320 kbps
-- MP2:
-    - Typical range: 128 kbps to 384 kbps
-    - Best quality: 256 kbps to 384 kbps
-- WMA:
-    - Typical range: 64 kbps to 192 kbps
-    - Best quality: 128 kbps to 192 kbps
-- AAC:
-    - Typical range: 96 kbps to 320 kbps
-    - Best quality: 192 kbps to 320 kbps
 
-#### Video Codecs:
-- H.264 (AVC):
-    - Standard Definition: 1 Mbps to 3 Mbps
-    - High Definition: 5 Mbps to 10 Mbps
-    - 4K: 20 Mbps to 50 Mbps
-- H.265 (HEVC):
-    - Standard Definition: 0.5 Mbps to 2 Mbps
-    - High Definition: 3 Mbps to 5 Mbps
-    - 4K: 10 Mbps to 30 Mbps
-- Xvid:
-    - Standard Definition: 1 Mbps to 2 Mbps
-    - High Definition: 3 Mbps to 5 Mbps
-- VP8:
-    - Standard Definition: 1 Mbps to 2 Mbps
-    - High Definition: 3 Mbps to 5 Mbps
+---
 
-### Notes:
-- Higher bitrates require more processing power and time. Please be careful with large files or high-quality conversions.
-- Ensure the specified bitrate is compatible with the codec and format of the output file.
+## Audio Bitrate
+
+Measured in **kbps**.
+
+| Bitrate | Quality |
+|----------|----------|
+| 96 kbps | Low |
+| 128 kbps | Good |
+| 192 kbps | Very Good |
+| 256 kbps | Excellent |
+| 320 kbps | Maximum MP3 quality |
+
+---
+
+## Video Bitrate
+
+Measured in **Mbps**.
+
+| Resolution | Recommended |
+|------------|-------------|
+| 480p | 1 Mbps |
+| 720p | 2–4 Mbps |
+| 1080p | 5–10 Mbps |
+| 4K | 20–50 Mbps |
+
+---
+
+## Recommendations
+
+### H.264
+
+| Resolution | Bitrate |
+|------------|----------|
+| SD | 1–3 Mbps |
+| HD | 5–10 Mbps |
+| 4K | 20–50 Mbps |
+
+### H.265
+
+| Resolution | Bitrate |
+|------------|----------|
+| SD | 0.5–2 Mbps |
+| HD | 3–5 Mbps |
+| 4K | 10–30 Mbps |
+
+---
+
+## Notes
+
+- Higher bitrate increases file size.
+- Lower bitrate reduces storage requirements but may reduce visual or audio quality.
+- The ideal bitrate depends on the selected codec and intended playback device.
