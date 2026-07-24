@@ -1,5 +1,3 @@
-# Container
-
 A **container** (also called a file format) determines how audio, video, subtitles, and metadata are stored inside a media file.
 
 A container **does not affect media quality**. The quality is determined by the video and audio codecs stored inside it.
