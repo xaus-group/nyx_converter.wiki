@@ -1,5 +1,3 @@
-# Audio Codecs
-
 An **audio codec** determines how audio is encoded during conversion.
 
 Nyx Converter supports lossy codecs for smaller files and lossless codecs for preserving audio quality.
