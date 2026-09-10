@@ -1,5 +1,3 @@
-# Video Size
-
 A **video size** defines the width and height of a video frame in pixels.
 
 For example:
