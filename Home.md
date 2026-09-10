@@ -1,20 +1,28 @@
-# Nyx Converter Wiki
+# Nyx Converter
 
-Welcome to the official documentation for **Nyx Converter**.
+Welcome to the **Nyx Converter** documentation.
 
-Nyx Converter is a Flutter package that provides a simple API for converting, inspecting, and working with audio and video files using FFmpeg.
+Nyx Converter is a Flutter package for **converting, inspecting, and previewing audio and video files with FFmpeg**.
 
-This wiki contains detailed documentation about supported media formats, conversion options, media information, thumbnail generation, and package features.
+It provides a simple Dart API for media conversion and inspection without requiring you to build FFmpeg commands manually.
 
 ---
 
-# Getting Started
+## Getting Started
 
-Before using Nyx Converter, install the package:
+### Installation
+
+Add Nyx Converter to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  nyx_converter: ^latest-version
+  nyx_converter: ^1.0.0
+```
+
+Then run:
+
+```bash
+flutter pub get
 ```
 
 Import the package:
@@ -23,7 +31,9 @@ Import the package:
 import 'package:nyx_converter/nyx_converter.dart';
 ```
 
-Basic conversion:
+### Basic Conversion
+
+The simplest conversion only requires an input file and an output directory:
 
 ```dart
 await NyxConverter.convertTo(
@@ -32,337 +42,150 @@ await NyxConverter.convertTo(
 );
 ```
 
----
+You can configure the output container, codecs, bitrate, resolution, sample rate, and channel layout when needed:
 
-# Documentation Sections
-
-## Media Containers
-
-Containers define how audio, video, subtitles, and metadata are stored.
-
-Examples:
-
-* MP4
-* MKV
-* MOV
-* AVI
-* WebM
-
-Learn more:
-
-* [Container](Container)
+```dart
+await NyxConverter.convertTo(
+  'input.mp4',
+  '/output/path',
+  container: NyxContainer.mp4,
+  videoCodec: NyxVideoCodec.h264,
+  audioCodec: NyxAudioCodec.aac,
+  size: NyxSize.w1920h1080,
+  sampleRate: NyxSampleRate.hz48000,
+  channelLayout: NyxChannelLayout.stereo,
+  videoBitrate: 5,
+  audioBitrate: 192,
+);
+```
 
 ---
 
-## Video Codecs
+# Documentation
 
-Video codecs define how video data is compressed.
+Choose a topic to learn more.
 
-Examples:
+## Video
 
-* H.264
-* H.265
-* VP8
-* VP9
-* AV1
+- [Video Codecs](https://github.com/xaus-group/nyx_converter/wiki/Video-Codecs)
+- [Video Size](https://github.com/xaus-group/nyx_converter/wiki/Video-Size)
+- [Media Containers](https://github.com/xaus-group/nyx_converter/wiki/Media-Containers)
+- [Bitrate](https://github.com/xaus-group/nyx_converter/wiki/Bitrate)
 
-Learn more:
+## Audio
 
-* [Video Codec](Video-codec)
-
----
-
-## Audio Codecs
-
-Audio codecs define how audio streams are compressed.
-
-Examples:
-
-* AAC
-* MP3
-* FLAC
-* ALAC
-
-Learn more:
-
-* [Audio Codec](Audio-codec)
-
----
-
-## Bitrate
-
-Bitrate controls the amount of data used during encoding.
-
-It can affect:
-
-* Quality
-* File size
-* Encoding speed
-
-Learn more:
-
-* [Bitrate](Bitrate)
-
----
+- [Audio Codecs](https://github.com/xaus-group/nyx_converter/wiki/Audio-codec)
+- [Audio Sample Rate](https://github.com/xaus-group/nyx_converter/wiki/Audio-Sample-Rate)
+- [Audio Channel Layout](https://github.com/xaus-group/nyx_converter/wiki/Audio-Channel-Layout)
+- [Bitrate](https://github.com/xaus-group/nyx_converter/wiki/Bitrate)
 
 ## Media Information
 
-Nyx Converter can inspect a media file and return useful information without converting it.
-
-Available information includes:
-
-* File name
-* Media format
-* File size
-* Duration
-* Whether the file contains video
-* Whether the file contains audio
-* Video codec
-* Resolution
-* FPS
-* Video bitrate
-* Audio codec
-* Audio bitrate
-* Sample rate
-* Audio channels
-
-Example:
+Inspect media files without converting them:
 
 ```dart
-final mediaInfo = await NyxConverter.getMediaInfo(
+final info = await NyxConverter.getMediaInfo(
   'input.mp4',
 );
 
-print(mediaInfo.fileName);
-print(mediaInfo.format);
-print(mediaInfo.duration);
+print(info.fileName);
+print(info.format);
+print(info.duration);
 ```
 
-Learn more:
+See:
 
-* [Media Information](Media-Information)
+- [Media Information](https://github.com/xaus-group/nyx_converter/wiki/Media-Info)
 
----
+## Thumbnails
 
-## Thumbnail Generation
-
-Nyx Converter can generate a thumbnail from a video file.
-
-The thumbnail is returned as `Uint8List`, making it easy to display directly in Flutter.
-
-Example:
+Generate a video thumbnail as `Uint8List`:
 
 ```dart
-final Uint8List thumbnail = await NyxConverter.getThumbnail(
+final thumbnail = await NyxConverter.getThumbnail(
   'input.mp4',
 );
 ```
 
-Display it in Flutter:
+Display it directly in Flutter:
 
 ```dart
 Image.memory(thumbnail);
 ```
 
-You can also select the position in the video where the thumbnail is generated:
+See:
+
+- [Thumbnail](https://github.com/xaus-group/nyx_converter/wiki/Thumbnail)
+
+---
+
+# API Overview
+
+Nyx Converter provides three main operations:
+
+### Convert
 
 ```dart
-final Uint8List thumbnail = await NyxConverter.getThumbnail(
-  'input.mp4',
-  duration: const Duration(seconds: 5),
-);
+NyxConverter.convertTo(...)
 ```
 
-Learn more:
+Convert audio and video files using configurable codecs, containers, and encoding settings.
 
-* [Thumbnail Generation](Thumbnail)
-
----
-
-# Conversion Lifecycle
-
-Nyx Converter follows this process when converting media:
-
-```text
-convertTo()
-
-     |
-     v
-
-Build output path
-
-     |
-     v
-
-Validate input/output
-
-     |
-     v
-
-Generate FFmpeg command
-
-     |
-     v
-
-Execute conversion
-
-     |
-     v
-
-Send execution callbacks
-
-     |
-     v
-
-Completed / Failed / Cancelled
-```
-
----
-
-# Execution Callback
-
-Nyx Converter provides optional real-time conversion updates.
-
-Callbacks can include:
-
-* Conversion status
-* Progress percentage
-* FPS
-* Conversion speed
-* Error messages
-
-Example:
+### Inspect
 
 ```dart
-execution: (
-  status, {
-  progress,
-  fps,
-  speed,
-  errorMessage,
-}) {
-  switch (status) {
-    case NyxStatus.running:
-      print('Progress: $progress%');
-      break;
-
-    case NyxStatus.completed:
-      print('Conversion completed');
-      break;
-
-    case NyxStatus.failed:
-      print('Conversion failed: $errorMessage');
-      break;
-
-    case NyxStatus.cancel:
-      print('Conversion cancelled');
-      break;
-  }
-}
+NyxConverter.getMediaInfo(...)
 ```
 
----
+Retrieve media metadata and audio/video stream information.
 
-# Validation
-
-Before conversion starts, Nyx Converter checks:
-
-* Input file exists
-* Media file is readable
-* Media contains valid streams
-* Output directory exists
-* Output file does not already exist
-
-If validation fails, the conversion will not start.
-
----
-
-# Cancel Conversion
-
-You can cancel active conversions at any time:
+### Thumbnail
 
 ```dart
-NyxConverter.kill();
+NyxConverter.getThumbnail(...)
 ```
 
----
+Generate a thumbnail from a video file.
 
-# Troubleshooting
-
-## Conversion fails immediately
-
-Check:
-
-* The input path is correct
-* The input file exists
-* The media file is valid
-* The output directory exists
-* The output file does not already exist
-
----
-
-## Unsupported output
-
-Make sure:
-
-* The selected container supports the selected codec
-* The selected audio and video codecs are compatible with the output container
-* The target device supports playback of the generated media
-
----
-
-## Media information is missing
-
-Some media files may not contain both audio and video streams.
-
-Always check the stream availability before accessing stream-specific information:
+### Cancel
 
 ```dart
-final mediaInfo = await NyxConverter.getMediaInfo(
-  'input.mp4',
-);
-
-if (mediaInfo.hasVideo) {
-  print(mediaInfo.video?.codec);
-}
-
-if (mediaInfo.hasAudio) {
-  print(mediaInfo.audio?.codec);
-}
+NyxConverter.kill()
 ```
 
----
-
-## Thumbnail generation fails
-
-Check:
-
-* The input path is correct
-* The file contains a video stream
-* The selected thumbnail duration is within the media duration
-* The media file is readable
-
-For audio-only files, thumbnail generation may not be supported because there are no video frames to extract.
+Cancel active FFmpeg conversions.
 
 ---
 
-# More Information
+# Supported Options
 
-## GitHub
+Nyx Converter currently provides configuration for:
 
-[[Nyx Converter on GitHub](https://github.com/xaus-group/nyx_converter)](https://github.com/xaus-group/nyx_converter)
+| Category     | Options                                       |
+| ------------ | --------------------------------------------- |
+| Containers   | MP4, MKV, MOV, AVI, WebM, MPEG, WMV, and more |
+| Video codecs | H.264, H.265, VP8, VP9, AV1, MPEG-4, Xvid     |
+| Audio codecs | AAC, MP3, Opus, Vorbis, FLAC, ALAC, and more  |
+| Video        | Size, bitrate                                 |
+| Audio        | Bitrate, sample rate, channel layout          |
+| Media        | Metadata and stream information               |
+| Thumbnails   | Frame extraction with optional position       |
+| Execution    | Progress, FPS, speed, status, errors          |
 
-## Package
+See the individual documentation pages for the complete supported values and details.
 
-[[Nyx Converter on pub.dev](https://pub.dev/packages/nyx_converter)](https://pub.dev/packages/nyx_converter)
+---
 
-## Documentation
+# Resources
 
-Detailed documentation is available in the following wiki pages:
+- 📦 [Nyx Converter on pub.dev](https://pub.dev/packages/nyx_converter)
+- 💻 [Nyx Converter on GitHub](https://github.com/xaus-group/nyx_converter)
+- 🐛 [Report an issue](https://github.com/xaus-group/nyx_converter/issues)
 
-* [Container](Container)
-* [Video Codec](Video-codec)
-* [Audio Codec](Audio-codec)
-* [Bitrate](Bitrate)
-* [Media Information](Media-Information)
-* [Thumbnail Generation](Thumbnail)
+---
+
+# Contributing
+
+Contributions, bug reports, and feature requests are welcome.
+
+Please see the project's [Contributing Guide](https://github.com/xaus-group/nyx_converter/blob/master/CONTRIBUTING.md) before contributing.
