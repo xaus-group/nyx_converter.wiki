@@ -16,7 +16,7 @@ Add Nyx Converter to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  nyx_converter: ^1.0.0
+  nyx_converter: ^latest_version
 ```
 
 Then run:
